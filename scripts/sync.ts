@@ -209,7 +209,9 @@ async function main() {
     gh<Repo[]>(`/users/${USER}/repos?per_page=100&type=owner&sort=pushed`),
   ]);
 
-  const candidates = repos.filter((r) => !r.fork && !r.archived && r.size > 0);
+  // Don't filter on `size`: GitHub reports 0 for new repos until it indexes them, which
+  // would hide a fresh project for hours. The "too few meaningful files" check handles empty repos.
+  const candidates = repos.filter((r) => !r.fork && !r.archived);
   const analysed = (await Promise.all(candidates.map(analyse))).sort((a, b) => b.score - a.score);
   const shown = analysed.filter((p) => !p.excludedReason);
 
