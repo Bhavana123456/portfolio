@@ -123,7 +123,7 @@ async function analyse(repo: Repo) {
   const section = (re: RegExp) => {
     const m = readme.match(new RegExp(`^#{2,4}\\s*(?:the\\s+|my\\s+)?(?:${re.source})[^\\n]*\\n+([\\s\\S]*?)(?=\\n#{1,4}\\s|(?![\\s\\S]))`, "im"));
     if (!m) return null;
-    const para = m[1].replace(/```[\s\S]*?```/g, "").split(/\n\s*\n/).map((x) => x.replace(/^[-*]\s+/gm, "").replace(/[*_`]/g, "").replace(/\s+/g, " ").trim()).find(Boolean);
+    const para = m[1].replace(/```[\s\S]*?```/g, "").split(/\n\s*\n/).map((x) => x.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/^[-*]\s+/gm, "").replace(/[*_`]/g, "").replace(/\s+/g, " ").trim()).find(Boolean);
     return para ? (para.length > 240 ? para.slice(0, 237).trimEnd() + "…" : para) : null;
   };
   const caseStudy = {
@@ -142,6 +142,7 @@ async function analyse(repo: Repo) {
     demo,
     preview: localPreview ? `previews/${repo.name}.png` : preview ? `https://raw.githubusercontent.com/${USER}/${repo.name}/${repo.default_branch}/${preview}` : null,
     kind,
+    status: site.inProgressRepos.includes(repo.name) ? "in-progress" : "complete",
     tech: [...tech].slice(0, 8),
     caseStudy,
     stars: repo.stargazers_count,
@@ -217,7 +218,9 @@ async function main() {
 
   // Featured: best AI project + best browser extension; everything else qualifies as "more".
   const featuredAi = shown.find((p) => p.kind === "ai") ?? null;
-  const featuredExt = shown.find((p) => p.kind === "extension") ?? null;
+  // Second featured slot: best extension; with none (or hidden), the next-best AI project, so two AI projects can sit side by side.
+  const featuredExt = shown.find((p) => p.kind === "extension")
+    ?? shown.find((p) => p.kind === "ai" && p.name !== featuredAi?.name) ?? null;
   const featuredNames = new Set([featuredAi?.name, featuredExt?.name]);
 
   await writeFile(new URL("projects.json", OUT), JSON.stringify({

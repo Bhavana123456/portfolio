@@ -81,6 +81,5 @@ export function GenericPreview({ title, kind }: { title: string; kind: string })
 
 export function ProjectPreview({ name, title, kind }: { name: string; title: string; kind: string }) {
   if (name === "chain-of-thought") return <AuditTracePreview />;
-  if (kind === "ai") return <AuditTracePreview />;
   return <GenericPreview title={title} kind={kind} />;
 }

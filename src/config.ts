@@ -10,6 +10,8 @@ export const site = {
   githubUsername: "Bhavana123456",
   // Repos to never show on the site (the sync skips them), by exact repo name.
   hiddenRepos: ["slacking-meow", "slacking-meow-ml"],
+  // Repos shown with an "In progress" badge until you remove them from this list.
+  inProgressRepos: ["devlens"],
   // Your Medium handle without the @, e.g. "bhavnaacharya". Leave empty to hide articles.
   mediumUsername: "bhavanaacharya80",
 

@@ -73,6 +73,11 @@ export function NavigationCard() {
   );
 }
 
+function StatusBadge({ p }: { p: Project }) {
+  if (p.status !== "in-progress") return null;
+  return <span className="rounded-full border border-sage/40 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-sage">In progress</span>;
+}
+
 function ProjectBody({ p, label }: { p: Project; label: string }) {
   return (
     <div className="flex h-full flex-col">
@@ -81,7 +86,7 @@ function ProjectBody({ p, label }: { p: Project; label: string }) {
           ? <img src={asset(p.preview)} alt={`${p.title} preview`} className="h-full w-full object-cover object-top" loading="lazy" />
           : <ProjectPreview name={p.name} title={p.title} kind={p.kind} />}
       </div>
-      <span className="label">{label}</span>
+      <div className="flex items-center gap-2"><span className="label">{label}</span><StatusBadge p={p} /></div>
       <h3 className="mt-2 text-xl font-medium">{p.title}</h3>
       {p.description && <p className="mt-2 text-sm leading-relaxed text-mute">{p.description}</p>}
       {p.caseStudy && <CaseStudy cs={p.caseStudy} />}
@@ -107,7 +112,7 @@ export function ProjectCards() {
   return (
     <>
       {ai && <Card id="projects" delay={0.1} className="md:col-span-1 lg:col-span-3"><ProjectBody p={ai} label="Featured · AI application" /></Card>}
-      {extension && <Card id={ai ? undefined : "projects"} delay={0.12} className="md:col-span-1 lg:col-span-3"><ProjectBody p={extension} label="Featured · Chrome extension" /></Card>}
+      {extension && <Card id={ai ? undefined : "projects"} delay={0.12} className="md:col-span-1 lg:col-span-3"><ProjectBody p={extension} label={extension.kind === "extension" ? "Featured · Chrome extension" : "Featured · AI application"} /></Card>}
       {s.data.more.length > 0 && <MoreProjects projects={s.data.more} />}
     </>
   );
@@ -143,7 +148,7 @@ function MoreProjects({ projects }: { projects: Project[] }) {
           <li key={p.name} className="flex gap-3 rounded-2xl border border-line p-3">
             {p.preview && <img src={asset(p.preview)} alt="" className="h-14 w-20 shrink-0 rounded-lg border border-line object-cover object-top" loading="lazy" />}
             <div className="min-w-0">
-              <ArrowLink href={p.url}>{p.title}</ArrowLink>
+              <div className="flex items-center gap-2"><ArrowLink href={p.url}>{p.title}</ArrowLink><StatusBadge p={p} /></div>
               {p.description && <p className="mt-1 line-clamp-2 text-xs text-mute">{p.description}</p>}
               <p className="mt-1.5 truncate text-[11px] text-mute/80">{p.tech.slice(0, 3).join(" · ")}</p>
             </div>
