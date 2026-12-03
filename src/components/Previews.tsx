@@ -64,59 +64,6 @@ export function AuditTracePreview() {
   );
 }
 
-/** slacking-meow — focus timer; a pixel cat pops up when you drift off. */
-export function FocusCatPreview() {
-  const r = 34, c = 2 * Math.PI * r;
-  return (
-    <div className="pv flex h-full items-center justify-center p-4">
-      <div className="relative w-[78%] max-w-[300px] overflow-hidden rounded-xl border border-line bg-card">
-        <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-line" /><span className="h-1.5 w-1.5 rounded-full bg-line" /><span className="h-1.5 w-1.5 rounded-full bg-line" />
-          <span className="ml-2 h-3.5 flex-1 rounded bg-frame px-2 text-[9px] leading-[14px] text-mute">
-            <span className="pv-url-a">docs.project.dev</span><span className="pv-url-b">youtube.com</span>
-          </span>
-        </div>
-        <div className="relative flex items-center gap-4 px-4 py-4">
-          <svg width="84" height="84" viewBox="0 0 84 84" className="shrink-0 -rotate-90" aria-hidden>
-            <circle cx="42" cy="42" r={r} fill="none" stroke="#303030" strokeWidth="4" />
-            <circle className="pv-ring" cx="42" cy="42" r={r} fill="none" stroke="#8DA58A" strokeWidth="4" strokeLinecap="round"
-              strokeDasharray={c} style={{ ["--c" as string]: c }} />
-          </svg>
-          <div>
-            <p className="text-xl font-semibold tabular-nums tracking-tight text-ink">24:12</p>
-            <p className="text-[10px] text-mute">focus session</p>
-          </div>
-          {/* the cat */}
-          <div className="pv-cat absolute -bottom-1 right-3 flex flex-col items-end">
-            <span className="pv-meow mb-1 rounded-md border border-line bg-frame px-1.5 py-0.5 text-[10px] text-ink">meow!</span>
-            <PixelCat />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function PixelCat() {
-  // 12×9 pixel cat, drawn as rects for crisp scaling
-  const rows = [
-    "..X......X..",
-    ".XXX....XXX.",
-    ".XXXXXXXXXX.",
-    "XXOXXXXXXOXX",
-    "XXXXXPPXXXXX",
-    "XXXXXXXXXXXX",
-    ".XXXXXXXXXX.",
-    "..XXXXXXXX..",
-  ];
-  const fill: Record<string, string> = { X: "#E9DCC6", O: "#171717", P: "#C9A28E" };
-  return (
-    <svg width="48" height="32" viewBox="0 0 12 8" shapeRendering="crispEdges" aria-hidden>
-      {rows.flatMap((row, y) => [...row].map((ch, x) => ch !== "." && <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={fill[ch]} />))}
-    </svg>
-  );
-}
-
 /** Fallback for future projects without an image: an abstract composition keyed to project kind. */
 export function GenericPreview({ title, kind }: { title: string; kind: string }) {
   return (
@@ -134,7 +81,6 @@ export function GenericPreview({ title, kind }: { title: string; kind: string })
 
 export function ProjectPreview({ name, title, kind }: { name: string; title: string; kind: string }) {
   if (name === "chain-of-thought") return <AuditTracePreview />;
-  if (name === "slacking-meow") return <FocusCatPreview />;
   if (kind === "ai") return <AuditTracePreview />;
   return <GenericPreview title={title} kind={kind} />;
 }

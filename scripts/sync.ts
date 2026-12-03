@@ -211,7 +211,7 @@ async function main() {
 
   // Don't filter on `size`: GitHub reports 0 for new repos until it indexes them, which
   // would hide a fresh project for hours. The "too few meaningful files" check handles empty repos.
-  const candidates = repos.filter((r) => !r.fork && !r.archived);
+  const candidates = repos.filter((r) => !r.fork && !r.archived && !site.hiddenRepos.includes(r.name));
   const analysed = (await Promise.all(candidates.map(analyse))).sort((a, b) => b.score - a.score);
   const shown = analysed.filter((p) => !p.excludedReason);
 
@@ -244,7 +244,7 @@ async function main() {
     following: user.following,
     languages: Object.entries(langBytes).sort((a, b) => b[1] - a[1]).slice(0, 5)
       .map(([name, bytes]) => ({ name, percent: Math.round((bytes / totalBytes) * 1000) / 10 })),
-    recent: repos.filter((r) => !r.fork).slice(0, 4).map((r) => ({ name: r.name, url: r.html_url, pushedAt: r.pushed_at })),
+    recent: repos.filter((r) => !r.fork && !site.hiddenRepos.includes(r.name)).slice(0, 4).map((r) => ({ name: r.name, url: r.html_url, pushedAt: r.pushed_at })),
     contributions: await contributions(),
   }, null, 2));
 

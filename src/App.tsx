@@ -1,5 +1,5 @@
 import { HeroCard, CharacterCard, NavigationCard, ProjectCards, TechStackCard, LearningCard, MediumArticlesCard, ContactCard } from "./components/Cards";
-import { ShippedCard, DemoCard } from "./components/WorkCards";
+import { ShippedCard } from "./components/WorkCards";
 import { site } from "./config";
 
 // Bento grid: 6 columns on desktop, 2 on tablet, 1 on mobile.
@@ -11,7 +11,6 @@ export default function App() {
           <HeroCard />
           <CharacterCard />
           <ShippedCard />
-          <DemoCard />
           <ProjectCards />
           <NavigationCard />
           <TechStackCard />

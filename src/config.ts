@@ -8,6 +8,8 @@ export const site = {
     "Engineer with 6+ years of production experience in React and TypeScript, building digital products. Focused on product engineering, full-stack development and AI-powered applications — from idea to shipped product.",
 
   githubUsername: "Bhavana123456",
+  // Repos to never show on the site (the sync skips them), by exact repo name.
+  hiddenRepos: ["slacking-meow", "slacking-meow-ml"],
   // Your Medium handle without the @, e.g. "bhavnaacharya". Leave empty to hide articles.
   mediumUsername: "bhavanaacharya80",
 

@@ -1,7 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { site } from "../config";
-import { asset } from "../services/data";
-import { Card, ArrowLink } from "./Card";
+import { Card } from "./Card";
 
 export function ShippedCard() {
   return (
@@ -34,28 +33,6 @@ export function ShippedCard() {
           );
         })}
       </ul>
-    </Card>
-  );
-}
-
-export function DemoCard() {
-  return (
-    <Card delay={0.18} className="md:col-span-2 lg:col-span-3">
-      <div className="flex items-center justify-between">
-        <span className="label">Working demo · Slacking Meow</span>
-        <ArrowLink href="https://github.com/Bhavana123456/slacking-meow">Source</ArrowLink>
-      </div>
-      <video
-        className="mt-4 w-full rounded-2xl border border-line"
-        src={asset("demos/slacking-meow.webm")}
-        poster={asset("demos/slacking-meow-poster.png")}
-        autoPlay muted loop playsInline preload="metadata"
-        aria-label="Screen recording: starting a focus session, then opening a video site where cats pop in and a 'Back to work' banner appears"
-      />
-      <p className="mt-3 text-sm leading-relaxed text-mute">
-        Real recording of the extension: start a focus session, wander to a distracting site, and the cats show up —
-        faster the longer you stay. Close the tab and they're gone.
-      </p>
     </Card>
   );
 }
